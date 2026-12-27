@@ -7,10 +7,16 @@ const dockLinks = document.querySelectorAll("[data-dock-link]");
 const pieces = document.querySelectorAll(".piece");
 const lightboxDialog = document.querySelector("[data-lightbox-dialog]");
 const lightboxImage = document.querySelector("[data-lightbox-image]");
-const lightboxCaption = document.querySelector("[data-lightbox-caption]");
+const lightboxTitle = document.querySelector("[data-lightbox-title]");
+const lightboxMeta = document.querySelector("[data-lightbox-meta]");
+const lightboxCount = document.querySelector("[data-lightbox-count]");
 const lightboxClose = document.querySelector("[data-lightbox-close]");
+const lightboxPrev = document.querySelector("[data-lightbox-prev]");
+const lightboxNext = document.querySelector("[data-lightbox-next]");
 const form = document.querySelector("[data-contact-form]");
 const formNote = document.querySelector("[data-form-note]");
+const subjectLinks = document.querySelectorAll(".subject-nav a");
+const subjectBlocks = document.querySelectorAll(".subject-block");
 
 const sections = [
   { id: "top", el: document.querySelector("#top") },
@@ -20,11 +26,17 @@ const sections = [
   { id: "contact", el: document.querySelector("#contact") },
 ].filter((item) => item.el);
 
+const lightboxItems = [...document.querySelectorAll("[data-lightbox]")];
+let lightboxIndex = 0;
+let touchStartX = 0;
+let touchStartY = 0;
+
 function onScroll() {
   if (!document.body.classList.contains("page-gallery")) {
     header?.classList.toggle("is-scrolled", window.scrollY > 16);
   }
   updateActiveDock();
+  updateActiveSubject();
 }
 
 function updateActiveDock() {
@@ -45,6 +57,25 @@ function updateActiveDock() {
   });
 }
 
+function updateActiveSubject() {
+  if (!subjectLinks.length || !subjectBlocks.length) return;
+  const headerH = header?.getBoundingClientRect().height ?? 64;
+  const chipBar = document.querySelector(".subject-nav-bar");
+  const chipH = chipBar?.getBoundingClientRect().height ?? 52;
+  const marker = headerH + chipH + 120;
+  let activeId = subjectBlocks[0].id;
+  for (const block of subjectBlocks) {
+    if (block.getBoundingClientRect().top <= marker) activeId = block.id;
+  }
+  subjectLinks.forEach((link) => {
+    const href = link.getAttribute("href") ?? "";
+    const active = href === `#${activeId}`;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}
+
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -59,23 +90,107 @@ const observer = new IntersectionObserver(
 
 pieces.forEach((piece) => observer.observe(piece));
 
-document.querySelectorAll("[data-lightbox]").forEach((trigger) => {
-  trigger.addEventListener("click", () => {
-    const image = trigger.querySelector("img");
-    const title = trigger.querySelector(".piece-title")?.textContent?.trim() ?? "";
-    if (!image || !lightboxDialog || !lightboxImage || !lightboxCaption) return;
+function lightboxData(trigger) {
+  const image = trigger.querySelector("img");
+  const title = trigger.querySelector(".piece-title")?.textContent?.trim() ?? "";
+  const tag = trigger.querySelector(".piece-tag")?.textContent?.trim() ?? "";
+  const note = trigger.getAttribute("data-note")?.trim() ?? "";
+  return {
+    src: image?.currentSrc || image?.src || "",
+    alt: image?.alt || title,
+    title,
+    meta: [tag, note].filter(Boolean).join(" · "),
+  };
+}
 
-    lightboxImage.src = image.currentSrc || image.src;
-    lightboxImage.alt = image.alt;
-    lightboxCaption.textContent = title;
-    lightboxDialog.showModal();
+function renderLightbox(index) {
+  if (!lightboxItems.length || !lightboxImage || !lightboxTitle || !lightboxMeta || !lightboxCount) return;
+  lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+  const data = lightboxData(lightboxItems[lightboxIndex]);
+  lightboxImage.src = data.src;
+  lightboxImage.alt = data.alt;
+  lightboxTitle.textContent = data.title;
+  lightboxMeta.textContent = data.meta;
+  lightboxCount.textContent = t("lightboxCount", {
+    current: String(lightboxIndex + 1),
+    total: String(lightboxItems.length),
   });
+}
+
+function openLightbox(index) {
+  if (!lightboxDialog) return;
+  renderLightbox(index);
+  if (!lightboxDialog.open) lightboxDialog.showModal();
+  document.body.classList.add("lightbox-open");
+}
+
+function stepLightbox(delta) {
+  renderLightbox(lightboxIndex + delta);
+}
+
+lightboxItems.forEach((trigger, index) => {
+  trigger.addEventListener("click", () => openLightbox(index));
 });
 
 lightboxClose?.addEventListener("click", () => lightboxDialog?.close());
+lightboxDialog?.addEventListener("close", () => {
+  document.body.classList.remove("lightbox-open");
+});
+lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
+lightboxNext?.addEventListener("click", () => stepLightbox(1));
 
 lightboxDialog?.addEventListener("click", (event) => {
   if (event.target === lightboxDialog) lightboxDialog.close();
+});
+
+lightboxDialog?.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    stepLightbox(-1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    stepLightbox(1);
+  }
+});
+
+function rememberSwipeStart(x, y) {
+  touchStartX = x;
+  touchStartY = y;
+}
+
+function finishSwipe(x, y) {
+  const dx = x - touchStartX;
+  const dy = y - touchStartY;
+  if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+  stepLightbox(dx < 0 ? 1 : -1);
+}
+
+lightboxDialog?.addEventListener(
+  "touchstart",
+  (event) => {
+    const touch = event.changedTouches[0];
+    rememberSwipeStart(touch.clientX, touch.clientY);
+  },
+  { passive: true }
+);
+
+lightboxDialog?.addEventListener(
+  "touchend",
+  (event) => {
+    const touch = event.changedTouches[0];
+    finishSwipe(touch.clientX, touch.clientY);
+  },
+  { passive: true }
+);
+
+lightboxDialog?.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "mouse") return;
+  rememberSwipeStart(event.clientX, event.clientY);
+});
+
+lightboxDialog?.addEventListener("pointerup", (event) => {
+  if (event.pointerType === "mouse") return;
+  finishSwipe(event.clientX, event.clientY);
 });
 
 const FORMSUBMIT_FORM_ID = "b989e55e267146abc54d97b5e2276618";
@@ -214,5 +329,15 @@ form?.addEventListener("submit", async (event) => {
   }
 });
 
+subjectLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    window.setTimeout(updateActiveSubject, 80);
+    window.setTimeout(updateActiveSubject, 420);
+  });
+});
+
+document.querySelector(".subject-nav")?.scrollTo({ left: 0 });
+
 window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("hashchange", updateActiveSubject);
 onScroll();

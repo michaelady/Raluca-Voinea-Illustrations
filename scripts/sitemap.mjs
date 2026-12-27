@@ -1,13 +1,13 @@
 import { LANGUAGES, pageUrl } from "../src/i18n.js";
 
 const HOME_IMAGES = [
-  ["/artwork/coming-back.jpg", "Coming Back"],
-  ["/artwork/snow-poem.jpg", "Snow Poem"],
-  ["/artwork/la-nuit.jpg", "La Nuit"],
+  ["/artwork/instagram/02-where-are-you-going-sweet-girl.jpg", "Where are you going, sweet girl?"],
+  ["/artwork/instagram/03-we-ll-always-have-torrevieja.jpg", "We'll always have Torrevieja"],
+  ["/artwork/instagram/12-hey.jpg", "The Echos Within"],
 ];
 
 const GALLERY_IMAGES = [
-  ["/artwork/coming-back.jpg", "Coming Back"],
+  ["/artwork/instagram/02-where-are-you-going-sweet-girl.jpg", "Where are you going, sweet girl?"],
   ["/artwork/instagram/08-sweet-child.jpg", "Sweet Child"],
   ["/artwork/hilma-tribute.jpg", "Hilma Tribute"],
 ];
