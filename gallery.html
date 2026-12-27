@@ -34,15 +34,15 @@
       content="Illustrations by painter and graphic designer Raluca Voinea in Neuchâtel, Switzerland — portraits, nature, atmosphere, tributes, and book covers."
     />
     <meta property="og:url" content="https://www.ralucavoinea.ch/gallery.html" />
-    <meta property="og:image" content="https://www.ralucavoinea.ch/artwork/coming-back.jpg" />
-    <meta property="og:image:alt" content="Coming Back — digital illustration by Raluca Voinea" />
+    <meta property="og:image" content="https://www.ralucavoinea.ch/artwork/instagram/02-where-are-you-going-sweet-girl.jpg" />
+    <meta property="og:image:alt" content="Where are you going, sweet girl? — illustration by Raluca Voinea" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Illustration Gallery — Raluca Voinea, Neuchâtel" />
     <meta
       name="twitter:description"
       content="Illustrations by painter and graphic designer Raluca Voinea in Neuchâtel, Switzerland — portraits, nature, atmosphere, tributes, and book covers."
     />
-    <meta name="twitter:image" content="https://www.ralucavoinea.ch/artwork/coming-back.jpg" />
+    <meta name="twitter:image" content="https://www.ralucavoinea.ch/artwork/instagram/02-where-are-you-going-sweet-girl.jpg" />
     <script>
       (function () {
         try {
@@ -132,6 +132,9 @@
           </p>
         </div>
 
+      </section>
+
+      <div class="subject-nav-bar">
         <nav class="subject-nav" data-i18n-aria="subjectsNav" aria-label="Subjects">
           <a href="#portraits" data-i18n="subjectPortraits">Portraits</a>
           <a href="#nature" data-i18n="subjectNature">Nature</a>
@@ -139,7 +142,7 @@
           <a href="#tributes" data-i18n="subjectTributes">Tributes</a>
           <a href="#books" data-i18n="subjectBooks">Books &amp; covers</a>
         </nav>
-      </section>
+      </div>
 
       <section class="section subject-block" id="portraits">
         <div class="section-head">
@@ -254,7 +257,7 @@
           <p data-i18n="atmosphereLead">Dreamlike landscapes, weather, and quiet scenes.</p>
         </div>
         <div class="gallery">
-          <article class="piece" style="--d: 0">
+          <article class="piece piece--wide" style="--d: 0">
             <button type="button" class="piece-trigger" data-lightbox>
               <img src="./artwork/coming-back.jpg" alt="Coming Back" loading="lazy" />
               <span class="piece-meta">
@@ -263,7 +266,7 @@
               </span>
             </button>
           </article>
-          <article class="piece" style="--d: 1">
+          <article class="piece piece--wide" style="--d: 1">
             <button type="button" class="piece-trigger" data-lightbox>
               <img src="./artwork/her-mind.jpg" alt="Her Mind" loading="lazy" />
               <span class="piece-meta">
@@ -284,12 +287,12 @@
           <article class="piece" style="--d: 3">
             <button type="button" class="piece-trigger" data-lightbox>
               <img
-                src="./artwork/we-will-always-have-torrevieja.jpg"
-                alt="We will Always Have Torrevieja"
+                src="./artwork/instagram/03-we-ll-always-have-torrevieja.jpg"
+                alt="We'll always have Torrevieja"
                 loading="lazy"
               />
               <span class="piece-meta">
-                <span class="piece-title">We will Always Have Torrevieja</span>
+                <span class="piece-title">We'll always have Torrevieja</span>
                 <span class="piece-tag" data-i18n="tagTravel">Travel memory</span>
               </span>
             </button>
@@ -300,19 +303,6 @@
               <span class="piece-meta">
                 <span class="piece-title">Night Watch</span>
                 <span class="piece-tag" data-i18n="tagNight">Night</span>
-              </span>
-            </button>
-          </article>
-          <article class="piece" style="--d: 5">
-            <button type="button" class="piece-trigger" data-lightbox>
-              <img
-                src="./artwork/instagram/03-we-ll-always-have-torrevieja.jpg"
-                alt="We'll always have Torrevieja"
-                loading="lazy"
-              />
-              <span class="piece-meta">
-                <span class="piece-title">Torrevieja (Instagram)</span>
-                <span class="piece-tag" data-i18n="tagAtmosphere">Atmosphere</span>
               </span>
             </button>
           </article>
@@ -394,9 +384,9 @@
           </article>
           <article class="piece" style="--d: 1">
             <button type="button" class="piece-trigger" data-lightbox>
-              <img src="./artwork/instagram/12-hey.jpg" alt="Book Cover Study" loading="lazy" />
+              <img src="./artwork/instagram/12-hey.jpg" alt="The Echos Within" loading="lazy" />
               <span class="piece-meta">
-                <span class="piece-title">Book Cover Study</span>
+                <span class="piece-title">The Echos Within</span>
                 <span class="piece-tag" data-i18n="tagPublishing">Publishing</span>
               </span>
             </button>
@@ -439,9 +429,21 @@
     </footer>
 
     <dialog class="lightbox" data-lightbox-dialog>
-      <button type="button" class="lightbox-close" data-lightbox-close data-i18n="lightboxClose" data-i18n-aria="lightboxClose" aria-label="Close">Close</button>
-      <img src="" alt="" data-lightbox-image />
-      <p class="lightbox-caption" data-lightbox-caption></p>
+      <div class="lightbox-shell">
+        <div class="lightbox-toolbar">
+          <p class="lightbox-count" data-lightbox-count>1 / 1</p>
+          <button type="button" class="lightbox-close" data-lightbox-close data-i18n="lightboxClose" data-i18n-aria="lightboxClose" aria-label="Close">Close</button>
+        </div>
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev data-i18n-aria="lightboxPrev" aria-label="Previous">‹</button>
+          <img src="" alt="" data-lightbox-image />
+          <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next data-i18n-aria="lightboxNext" aria-label="Next">›</button>
+        </div>
+        <div class="lightbox-caption">
+          <p class="lightbox-title" data-lightbox-title></p>
+          <p class="lightbox-meta" data-lightbox-meta></p>
+        </div>
+      </div>
     </dialog>
 
     <script type="module" src="/src/main.js"></script>
