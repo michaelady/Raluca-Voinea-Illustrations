@@ -1,6 +1,9 @@
 import { applyLanguage, getLanguage, initLanguageSwitcher, t } from "./i18n.js";
+import { bindLanguagePreferenceClicks, maybeRedirectByLocale } from "./geo-lang.js";
 
 initLanguageSwitcher();
+bindLanguagePreferenceClicks();
+maybeRedirectByLocale();
 
 const header = document.querySelector("[data-header]");
 const dockLinks = document.querySelectorAll("[data-dock-link]");

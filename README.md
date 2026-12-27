@@ -77,6 +77,16 @@ The homepage form sends each inquiry through [FormSubmit](https://formsubmit.co)
 
 The visitor’s address is set as Reply-To. The first submission to each inbox asks FormSubmit to confirm the address — open that email and click the activation link so later messages are delivered.
 
+## Language defaults
+
+The site is published in English, French, German, Italian, and Romanian. English lives at `/` and `/gallery.html`; the other languages use `/fr/`, `/de/`, `/it/`, and `/ro/`.
+
+On a first visit to `/`, the page looks up the visitor’s country (and Swiss canton) and opens the matching language: Romanian for Romania and Moldova, French or German or Italian for Switzerland depending on the canton, German for Germany/Austria/Liechtenstein, French for France, Italian for Italy, and English otherwise. Search-engine crawlers are not redirected. Choosing a language in the switcher saves that choice so later visits keep it. Direct links such as `/fr/` stay in that language.
+
+```bash
+npm test
+```
+
 ## Site pages
 
 1. **Home (`index.html`)** — hero, curated selection (~half the works), collaborate, about, contact  
