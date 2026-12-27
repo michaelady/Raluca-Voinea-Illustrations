@@ -8,9 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "build:docs": "vite build && node scripts/localize-pages.mjs && node scripts/sync-docs.mjs",
-    "indexnow": "node scripts/notify-indexnow.mjs"
+    "indexnow": "node scripts/notify-indexnow.mjs",
+    "test": "node --test tests/geo-lang.test.mjs"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.1",
     "vite": "^6.3.5"
   }
 }

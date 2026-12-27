@@ -55,6 +55,26 @@
           }
           if (/\/index\.html$/i.test(path)) {
             location.replace(path.replace(/\/index\.html$/i, "/") + location.search + location.hash);
+            return;
+          }
+          var ua = navigator.userAgent || "";
+          if (/googlebot|bingbot|bingpreview|slurp|duckduckbot|baiduspider|yandex|facebookexternalhit|twitterbot|linkedinbot|applebot|semrushbot|ahrefsbot|crawler|spider|\bbot\b/i.test(ua)) {
+            return;
+          }
+          var pref = null;
+          try { pref = localStorage.getItem("site-lang-pref"); } catch (e2) {}
+          var onRoot = path === "/" || /\/index\.html$/i.test(path);
+          if (pref === "fr" || pref === "de" || pref === "it" || pref === "ro") {
+            if (onRoot) {
+              location.replace("/" + pref + "/" + location.search + location.hash);
+              return;
+            }
+          }
+          if (!pref && onRoot) {
+            document.documentElement.classList.add("geo-pending");
+            setTimeout(function () {
+              document.documentElement.classList.remove("geo-pending");
+            }, 2000);
           }
         } catch (e) {}
       })();
@@ -131,8 +151,8 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/main-DtiE2U4h.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CORwuNdq.css">
+    <script type="module" crossorigin src="./assets/main-DogPDBRr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-7mDL1KpT.css">
   </head>
   <body>
     <div class="atmosphere" aria-hidden="true"></div>

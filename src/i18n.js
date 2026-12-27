@@ -936,12 +936,6 @@ export function applyLanguage(lang) {
     if (active) el.setAttribute("aria-current", "true");
     else el.removeAttribute("aria-current");
   });
-
-  try {
-    localStorage.setItem("site-lang", currentLang);
-  } catch {
-    /* ignore */
-  }
 }
 
 export function initLanguageSwitcher() {
