@@ -21,10 +21,10 @@ const formNote = document.querySelector("[data-form-note]");
 const subjectLinks = document.querySelectorAll(".subject-nav a");
 const subjectBlocks = document.querySelectorAll(".subject-block");
 
+const isGalleryPage = document.body.classList.contains("page-gallery");
 const sections = [
-  { id: "top", el: document.querySelector("#top") },
-  { id: "work", el: document.querySelector("#work") },
-  { id: "services", el: document.querySelector("#services") },
+  { id: "home", el: document.querySelector("#top") },
+  { id: "collab", el: document.querySelector("#services") },
   { id: "about", el: document.querySelector("#about") },
   { id: "contact", el: document.querySelector("#contact") },
 ].filter((item) => item.el);
@@ -43,20 +43,22 @@ function onScroll() {
 }
 
 function updateActiveDock() {
-  if (!dockLinks.length || !sections.length) return;
+  if (!dockLinks.length) return;
 
-  const marker = window.scrollY + window.innerHeight * 0.35;
-  let activeId = "top";
-
-  for (const section of sections) {
-    const top = section.el.offsetTop;
-    if (marker >= top) activeId = section.id;
+  let activeId = isGalleryPage ? "gallery" : "home";
+  if (!isGalleryPage && sections.length) {
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    for (const section of sections) {
+      if (marker >= section.el.offsetTop) activeId = section.id;
+    }
   }
 
   dockLinks.forEach((link) => {
-    const href = link.getAttribute("href") ?? "";
-    if (!href.startsWith("#")) return;
-    link.classList.toggle("is-active", href.replace("#", "") === activeId);
+    const id = link.getAttribute("data-dock-id") ?? "";
+    const active = id === activeId;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", id === "gallery" || id === "home" ? "page" : "true");
+    else link.removeAttribute("aria-current");
   });
 }
 
