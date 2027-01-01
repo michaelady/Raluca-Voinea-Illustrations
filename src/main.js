@@ -95,8 +95,16 @@ pieces.forEach((piece) => observer.observe(piece));
 
 function lightboxData(trigger) {
   const image = trigger.querySelector("img");
-  const title = trigger.querySelector(".piece-title")?.textContent?.trim() ?? "";
-  const tag = trigger.querySelector(".piece-tag")?.textContent?.trim() ?? "";
+  const title =
+    trigger.getAttribute("data-title")?.trim() ||
+    trigger.querySelector(".piece-title")?.textContent?.trim() ||
+    image?.alt ||
+    "";
+  const tagKey = trigger.getAttribute("data-tag");
+  const tag =
+    (tagKey ? t(tagKey) : "") ||
+    trigger.querySelector(".piece-tag")?.textContent?.trim() ||
+    "";
   const note = trigger.getAttribute("data-note")?.trim() ?? "";
   return {
     src: image?.currentSrc || image?.src || "",
