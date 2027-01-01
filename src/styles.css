@@ -695,27 +695,6 @@ body:not(.lightbox-open)::after {
 .about-grid {
   display: grid;
   gap: 1.75rem;
-  align-items: center;
-}
-
-.about-visual {
-  overflow: hidden;
-  border-radius: 10px;
-  width: 100%;
-  padding: 0.55rem;
-  background: var(--mat);
-  border: 1px solid var(--line);
-}
-
-.about-visual img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 520px;
-  margin-inline: auto;
-  object-fit: contain;
-  object-position: center;
-  background: var(--mat);
 }
 
 .commission-block {
@@ -1340,8 +1319,8 @@ body:not(.lightbox-open)::after {
   }
 
   .about-grid {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 2.75rem;
+    grid-template-columns: minmax(0, 42rem);
+    gap: 1.75rem;
   }
 
   .contact-panel {
