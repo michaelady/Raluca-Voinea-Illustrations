@@ -188,147 +188,94 @@
     <main id="top">
       <section class="hero" data-i18n-aria="heroRegion" aria-label="Introduction">
         <div class="hero-copy">
-          <p class="brand-mark">Raluca Voinea Illustration</p>
-          <h1 data-i18n="heroTitle">Illustrator, painter and graphic designer in Neuchâtel</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            Custom illustrations, portraits, murals, children’s books, and graphic design
-            from a studio in Neuchâtel, Switzerland — open to collaborations with brands,
-            publishers, and local spaces.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact" data-i18n="heroCta">Let’s collaborate</a>
-            <a class="btn btn-ghost-dark" href="#work" data-i18n="heroExplore">Explore the portfolio</a>
-          </div>
+          <h1 class="brand-mark">Raluca Voinea Illustration</h1>
         </div>
         <figure class="hero-art">
-          <img
-            src="./artwork/instagram/02-where-are-you-going-sweet-girl.jpg"
-            data-i18n-alt="heroAlt"
-            alt="Where are you going, sweet girl? — book-cover illustration by Raluca Voinea of a child in a red cloak looking up at a wolf"
-            width="1080"
-            height="1350"
-            fetchpriority="high"
-          />
-          <figcaption data-i18n="heroCaption">Where are you going, sweet girl?</figcaption>
+          <button
+            type="button"
+            class="hero-art-trigger"
+            data-lightbox
+            data-title="Where are you going, sweet girl?"
+            data-tag="tagBookCover"
+            aria-label="Where are you going, sweet girl?"
+          >
+            <img
+              src="./artwork/instagram/02-where-are-you-going-sweet-girl.jpg"
+              data-i18n-alt="heroAlt"
+              alt="Where are you going, sweet girl? — book-cover illustration by Raluca Voinea of a child in a red cloak looking up at a wolf"
+              width="1080"
+              height="1350"
+              fetchpriority="high"
+            />
+          </button>
         </figure>
       </section>
 
       <section class="section work" id="work">
-        <div class="section-head">
-          <h2 data-i18n="worksTitle">Selected works</h2>
-          <p data-i18n="worksIntro">
-            Paintings and digital illustrations from the Neuchâtel studio.
-          </p>
-        </div>
-
         <div class="gallery" data-gallery>
           <article class="piece" style="--d: 0">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="We'll always have Torrevieja" data-tag="tagTravel" aria-label="We'll always have Torrevieja">
               <img src="./artwork/instagram/03-we-ll-always-have-torrevieja.jpg" alt="We'll always have Torrevieja" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">We'll always have Torrevieja</span>
-                <span class="piece-tag" data-i18n="tagTravel">Travel memory</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 1">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Capybara Family" data-tag="tagNature" aria-label="Capybara Family">
               <img src="./artwork/instagram/07-did-you-know-that-capybara-moms-rely-on-support-.jpg" alt="Capybara Family" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Capybara Family</span>
-                <span class="piece-tag" data-i18n="tagNature">Nature</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 2">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Magnolia" data-tag="tagFloral" aria-label="Magnolia">
               <img src="./artwork/instagram/09-did-you-know-that-magnolia-trees-with-their-anci.jpg" alt="Magnolia" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Magnolia</span>
-                <span class="piece-tag" data-i18n="tagFloral">Floral</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 3">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Sweet Child" data-tag="tagPortrait" aria-label="Sweet Child">
               <img src="./artwork/instagram/08-sweet-child.jpg" alt="Sweet Child" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Sweet Child</span>
-                <span class="piece-tag" data-i18n="tagPortrait">Portrait</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 4">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="The Echos Within" data-tag="tagBookCover" aria-label="The Echos Within">
               <img src="./artwork/instagram/12-hey.jpg" alt="The Echos Within" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">The Echos Within</span>
-                <span class="piece-tag" data-i18n="tagBookCover">Book cover study</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 5">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="My Muse" data-tag="tagPortrait" aria-label="My Muse">
               <img src="./artwork/instagram/10-my-muse.jpg" alt="My Muse" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">My Muse</span>
-                <span class="piece-tag" data-i18n="tagPortrait">Portrait</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 6">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Hilma Tribute" data-tag="tagTribute" aria-label="Hilma Tribute">
               <img src="./artwork/hilma-tribute.jpg" alt="Hilma Tribute" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Hilma Tribute</span>
-                <span class="piece-tag" data-i18n="tagTribute">Tribute</span>
-              </span>
             </button>
           </article>
 
           <article class="piece piece--wide" style="--d: 7">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Coming Back" data-tag="tagNightValley" aria-label="Coming Back">
               <img src="./artwork/coming-back.jpg" alt="Coming Back" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Coming Back</span>
-                <span class="piece-tag" data-i18n="tagNightValley">Night valley</span>
-              </span>
             </button>
           </article>
 
           <article class="piece piece--wide" style="--d: 8">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Her Mind" data-tag="tagAtmosphere" aria-label="Her Mind">
               <img src="./artwork/her-mind.jpg" alt="Her Mind" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Her Mind</span>
-                <span class="piece-tag" data-i18n="tagAtmosphere">Atmosphere</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 9">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Silence" data-tag="tagPortrait" aria-label="Silence">
               <img src="./artwork/silence.jpg" alt="Silence" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Silence</span>
-                <span class="piece-tag" data-i18n="tagPortrait">Portrait</span>
-              </span>
             </button>
           </article>
 
           <article class="piece" style="--d: 10">
-            <button type="button" class="piece-trigger" data-lightbox>
+            <button type="button" class="piece-trigger" data-lightbox data-title="Yayoi Tribute" data-tag="tagTribute" aria-label="Yayoi Tribute">
               <img src="./artwork/yayoi-tribute.jpg" alt="Yayoi Tribute" loading="lazy" />
-              <span class="piece-meta">
-                <span class="piece-title">Yayoi Tribute</span>
-                <span class="piece-tag" data-i18n="tagTribute">Tribute</span>
-              </span>
             </button>
           </article>
         </div>
